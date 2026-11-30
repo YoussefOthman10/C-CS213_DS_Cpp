@@ -40,6 +40,7 @@ class BST {
     void inorder(BSTNode<T> *p);
     void preorder(BSTNode<T> *p);
     void postorder(BSTNode<T> *p);
+    void deleteByCopying(BSTNode<T>*& node);
 
     T* search (T& elem) {
         BSTNode<T>* p = root;
@@ -129,4 +130,29 @@ void BST<T>::postorder(BSTNode<T> *p) {
         inorder(p->right);
         visit(p);
     }
+}
+
+
+template <class T>
+void BST<T>::deleteByCopying(BSTNode<T>*& node) {
+    BSTNode<T> *previous, *tmp = node;
+    if (node->right == NULL)  // node has no right child
+        node = node->left;
+    else if (node->left == NULL)  // node has no left child
+        node = node->right;
+    else {  // node has both left and right children so we get the max value of the left subtree
+        tmp = node->left;
+        previous = node;
+        while (tmp->right != NULL) {
+            previous = tmp;
+            tmp = tmp->right;
+        }
+        node->key = tmp->key;
+        if (previous == node)
+            previous->left = tmp->left;  // previous has no right child
+        else
+        previous->right = tmp->left;  // previous has right child
+    
+    }
+    delete tmp;
 }

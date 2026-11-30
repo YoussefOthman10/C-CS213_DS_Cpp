@@ -36,6 +36,10 @@ class BST {
     }
 
     void insert(const T& elem);
+    void breadthFirst();
+    void inorder(BSTNode<T> *p);
+    void preorder(BSTNode<T> *p);
+    void postorder(BSTNode<T> *p);
 
     T* search (T& elem) {
         BSTNode<T>* p = root;
@@ -74,4 +78,55 @@ void BST<T>::insert(const T& elem) {
         prev-> left = new BSTNode<T>(elem);
     else
         prev->right = new BSTNode<T>(elem);
+}
+
+
+// Breadth-First Traversal
+template <class T>
+void BST<T>::breadthFirst() {
+    Queue<BSTNode<T>*> queue;
+    BSTNode<T> *p = root;
+    if(p != NULL) {
+        queue.enqueue(p);
+        while(!queue.empty()) {
+            p = queue.dequeue();
+            if (p->left != NULL)
+                queue.enqueue(p->left);
+            if (p->right != NULL)
+                queue.enqueue(p->right);
+        }
+    }
+}
+
+
+// Inorder traversal using recursion
+template<class T>
+void BST<T>::inorder(BSTNode<T> *p) {
+    if(p != NULL) {
+        inorder(p->left);
+        visit(p);
+        inorder(p->right);
+    }
+}
+
+
+// Preoreder traversal using recursion
+template<class T>
+void BST<T>::preorder(BSTNode<T> *p) {
+    if(p != NULL) {
+        visit(p);
+        inorder(p->left);
+        inorder(p->right);
+    }
+}
+
+
+// Postorder traversal using recursion
+template<class T>
+void BST<T>::postorder(BSTNode<T> *p) {
+    if(p != NULL) {
+        inorder(p->left);
+        inorder(p->right);
+        visit(p);
+    }
 }
